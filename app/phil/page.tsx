@@ -6,7 +6,7 @@ import "./phil.css";
 export const metadata: Metadata = {
   title: "Phil — Aditya Giri",
   description:
-    "A live conversation with Logos-52M, a philosopher language model trained from scratch on pre-1900 texts.",
+    "A live chat with Phil, a compact language model trained from scratch on pre-1900 texts.",
 };
 
 export default function PhilPage() {

@@ -7,7 +7,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { ArrowDown, LoaderCircle, RefreshCw, Send, Square } from "lucide-react";
+import { LoaderCircle, Plus, RefreshCw, Send, Square } from "lucide-react";
 
 type Message = {
   role: "user" | "assistant";
@@ -15,13 +15,6 @@ type Message = {
 };
 
 type ConnectionState = "checking" | "online" | "offline";
-
-const starterPrompts = [
-  "Why do men fear death when they have never felt it?",
-  "I think anger is good because it makes people respect me.",
-  "Do you know what a mobile phone is?",
-  "A glowing glass tablet chimes in my pocket all day. What should I do?",
-];
 
 export default function PhilChat() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -76,7 +69,7 @@ export default function PhilChat() {
     controllerRef.current?.abort();
   }, []);
 
-  const startNewDebate = useCallback(() => {
+  const startNewChat = useCallback(() => {
     stopGeneration();
     setMessages([]);
     setInput("");
@@ -116,7 +109,7 @@ export default function PhilChat() {
           throw new Error("offline");
         }
         if (!response.ok || !response.body) {
-          throw new Error("The philosopher could not answer. Please try again.");
+          throw new Error("Phil couldn't answer. Please try again.");
         }
 
         setConnection("online");
@@ -195,12 +188,7 @@ export default function PhilChat() {
     <section aria-labelledby="phil-title" className="phil-shell">
       <header className="phil-header">
         <div className="phil-heading">
-          <span className="phil-eyebrow">PERSONAL MODEL / LIVE INFERENCE</span>
-          <h1 id="phil-title">Logos<span>-52M</span></h1>
-          <p>
-            A 52-million-parameter language model, trained from scratch on
-            pre-1900 texts. Thinking live on my PC.
-          </p>
+          <h1 id="phil-title">Phil</h1>
         </div>
         <div className="phil-header-actions">
           <div
@@ -229,11 +217,11 @@ export default function PhilChat() {
           </button>
           <button
             className="phil-reset"
-            onClick={startNewDebate}
+            onClick={startNewChat}
             type="button"
           >
-            <ArrowDown aria-hidden="true" size={14} />
-            NEW DEBATE
+            <Plus aria-hidden="true" size={14} />
+            New chat
           </button>
         </div>
       </header>
@@ -242,8 +230,8 @@ export default function PhilChat() {
         <div aria-live="polite" className="phil-notice">
           <span className="phil-notice__mark" aria-hidden="true">!</span>
           <p>
-            This model runs live on my personal PC. It is currently offline;
-            please try again when it is back online.
+            Phil runs on my PC, which is currently offline. Please try again
+            later.
           </p>
         </div>
       )}
@@ -252,26 +240,8 @@ export default function PhilChat() {
       <div aria-label="Conversation" aria-live="polite" className="phil-thread">
         {messages.length === 0 ? (
           <div className="phil-empty">
-            <span className="phil-empty__index">A QUESTION, THEN</span>
-            <h2>Begin a debate.</h2>
-            <p>
-              Ask the philosopher about virtue, fear, or the strange devices of
-              your age.
-            </p>
-            <div className="phil-prompts">
-              {starterPrompts.map((prompt, index) => (
-                <button
-                  className="phil-prompt"
-                  disabled={streaming}
-                  key={prompt}
-                  onClick={() => void sendMessage(prompt)}
-                  type="button"
-                >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {prompt}
-                </button>
-              ))}
-            </div>
+            <span aria-hidden="true" className="phil-empty__mark">∴</span>
+            <h2>What&apos;s on your mind?</h2>
           </div>
         ) : (
           <ol className="phil-messages">
@@ -286,8 +256,7 @@ export default function PhilChat() {
                   key={`${message.role}-${index}`}
                 >
                   <div className="phil-message__label">
-                    <span>{message.role === "user" ? "SEEKER" : "PHILOSOPHER"}</span>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{message.role === "user" ? "YOU" : "PHIL"}</span>
                   </div>
                   <p>
                     {message.content}
@@ -295,7 +264,7 @@ export default function PhilChat() {
                     {isLastAssistant && !message.content && (
                       <span className="phil-thinking">
                         <LoaderCircle aria-hidden="true" size={14} />
-                        thinking
+                        thinking…
                       </span>
                     )}
                   </p>
@@ -308,7 +277,7 @@ export default function PhilChat() {
       </div>
 
       <details className="phil-controls">
-        <summary>INSTRUMENTS <span>MODEL PARAMETERS</span></summary>
+        <summary>SETTINGS</summary>
         <div className="phil-controls__body">
           <label className="phil-single-turn">
             <span>
@@ -349,7 +318,7 @@ export default function PhilChat() {
 
       <form className="phil-composer" onSubmit={handleSubmit}>
         <label className="phil-sr-only" htmlFor="phil-message">
-          Your message
+          Message Phil
         </label>
         <textarea
           autoComplete="off"
@@ -363,11 +332,13 @@ export default function PhilChat() {
               if (!streaming) void sendMessage(input);
             }
           }}
-          placeholder="Offer a thought to the philosopher..."
+          placeholder="Message Phil..."
           rows={1}
           value={input}
         />
-        <span className="phil-composer__count">{input.length}/360</span>
+        {input.length > 0 && (
+          <span className="phil-composer__count">{input.length}/360</span>
+        )}
         {streaming ? (
           <button
             aria-label="Stop generating"
@@ -389,11 +360,6 @@ export default function PhilChat() {
           </button>
         )}
       </form>
-      <footer className="phil-footnote">
-        <span>OLLAMA / {model.toUpperCase()}</span>
-        <span>512 TOKEN CONTEXT</span>
-        <span>ENTER TO SEND · SHIFT+ENTER FOR NEW LINE</span>
-      </footer>
     </section>
   );
 }
