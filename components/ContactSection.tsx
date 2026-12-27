@@ -111,7 +111,6 @@ export default function ContactSection() {
 
       <div className="colophon">
         <span>© {currentYear ?? "—"} ADITYA GIRI</span>
-        <span>BUILT WITH NEXT.JS <i aria-hidden="true">•</i> ZERO GRADIENTS</span>
         <a href="#index">BACK TO TOP ↑</a>
       </div>
     </footer>

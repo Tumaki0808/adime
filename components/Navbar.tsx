@@ -2,11 +2,15 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { identity, sectionLinks } from "@/lib/data";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [gridEnabled, setGridEnabled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const homeHref = (href: string) =>
+    href.startsWith("/") || pathname === "/" ? href : `/${href}`;
 
   useEffect(() => {
     document.documentElement.classList.toggle("grid-on", gridEnabled);
@@ -15,7 +19,11 @@ export default function Navbar() {
 
   return (
     <header className="top-rail">
-      <a aria-label="Aditya Giri — home" className="rail-brand" href="#index">
+      <a
+        aria-label="Aditya Giri — home"
+        className="rail-brand"
+        href={homeHref("#index")}
+      >
         <span aria-hidden="true" className="rail-brand__mark" />
         <span className="rail-brand__name">ADITYA GIRI</span>
         <span className="rail-brand__domain">ADITYAGIRI.ME</span>
@@ -23,7 +31,7 @@ export default function Navbar() {
 
       <nav aria-label="Primary navigation" className="rail-nav">
         {sectionLinks.map((link) => (
-          <a className="rail-nav__link" href={link.href} key={link.href}>
+          <a className="rail-nav__link" href={homeHref(link.href)} key={link.href}>
             <span>{link.index}</span> {link.label}
           </a>
         ))}
@@ -80,7 +88,7 @@ export default function Navbar() {
       >
         {sectionLinks.map((link) => (
           <a
-            href={link.href}
+            href={homeHref(link.href)}
             key={link.href}
             onClick={() => setMenuOpen(false)}
           >

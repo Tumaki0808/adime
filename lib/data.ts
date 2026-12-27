@@ -213,4 +213,5 @@ export const sectionLinks = [
   { index: "03", label: "SYSTEMS", href: "#systems" },
   { index: "04", label: "STACK", href: "#stack" },
   { index: "05", label: "CONTACT", href: "#contact" },
+  { index: "06", label: "PHIL", href: "/phil" },
 ] as const;
