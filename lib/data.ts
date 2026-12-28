@@ -208,10 +208,8 @@ export const specifications = [
 ] as const;
 
 export const sectionLinks = [
-  { index: "01", label: "INDEX", href: "#index" },
-  { index: "02", label: "ARCHITECTURE", href: "#architecture" },
-  { index: "03", label: "SYSTEMS", href: "#systems" },
-  { index: "04", label: "STACK", href: "#stack" },
-  { index: "05", label: "CONTACT", href: "#contact" },
-  { index: "06", label: "PHIL", href: "/phil" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+  { label: "Phil", href: "/phil" },
 ] as const;
