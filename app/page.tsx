@@ -9,7 +9,7 @@ export default function Home() {
       <main className="home-main">
         <section aria-labelledby="home-title" className="home-hero" id="home">
           <div className="home-hero__content">
-            <p className="home-eyebrow">CS UNDERGRADUATE · IIIT HYDERABAD</p>
+            <p className="home-eyebrow">ECE UNDERGRADUATE · IIIT HYDERABAD</p>
             <h1 id="home-title">I build useful software, with care.</h1>
             <p className="home-hero__intro">
               I&apos;m {identity.name}. I work across systems, interfaces, and
